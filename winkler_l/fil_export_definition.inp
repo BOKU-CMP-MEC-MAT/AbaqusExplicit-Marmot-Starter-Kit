@@ -1,0 +1,8 @@
+*defineElementType, element=USER, shape=hexa20
+*defineElementType, element=C3D8, shape=hexa8
+*defineElementType, element=C3D8R, shape=hexa8
+
+*ensightPerNodeVariableJob,   name=nodeDisplacements, dimensions=3
+*ensightPerNodeVariableJobEntry, job=nodeDisplacements,  set=ALL, result=U, fillMissingValuesTo=0.0, values=0:3
+*ensightPerNodeVariableJob,   name=nonlocalDamage, dimensions=1
+*ensightPerNodeVariableJobEntry, job=nonlocalDamage,  set=SECCONC, result=NT, fillMissingValuesTo=0.0, values=0

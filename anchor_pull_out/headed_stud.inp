@@ -1,0 +1,158 @@
+*Heading
+*Preprint, echo=NO, model=NO, history=NO, contact=no
+**
+** PARTS
+**
+*USER ELEMENT, TYPE=VU020, NODES=20, COORDINATES=3, PROPERTIES=24, VARIABLES=80, I PROPERTIES=5
+** variables 80 =  8 * ( 4 + 6 )
+1,2,3
+2,1,2,3
+3,1,2,3
+4,1,2,3
+5,1,2,3
+6,1,2,3
+7,1,2,3
+8,1,2,3
+9,1,2,3
+10,1,2,3
+11,1,2,3
+12,1,2,3
+13,1,2,3
+14,1,2,3
+15,1,2,3
+16,1,2,3
+17,1,2,3
+18,1,2,3
+19,1,2,3
+20,1,2,3
+1,11
+2,11
+3,11
+4,11
+5,11
+6,11
+7,11
+8,11
+9,11
+10,11
+11,11
+12,11
+13,11
+14,11
+15,11
+16,11
+17,11
+18,11
+19,11
+20,11
+*Part, name=concrete
+*Include, input="./mesh_coarse_2025-01-31/concrete.inp"
+*UEL PROPERTY, ELSET=concrete
+****1****,  ****2****,  ****3****,  ****4****,  ****5****,  ****6****,  ****7****,  ****8****,  
+**E         nu          fcy         fcu         fbu         ftu         Df          Ah
+30300.0,    0.2,        9.33,       28,         31.36,      2.20,       0.85,       0.08,
+**Bh        Ch          Dh          As          epsF        lDamage     m           omegaMax
+0.003,      2.0,        1e-6,       5,          0.0072,     4,          1.00,       0.99
+**drvdvMthd dTThrshHold density     eta         THICKNESS   BULK VISC.  MASS SCALE  UNUSED
+0,          1e-12,      3e-5,       1e-2,       1.0,        0.06,       1.0,        0,          
+**
+** INTEGER PROPERTIES
+**
+** el-code  mat-code    nPropMat    nPropEl     addDef      
+11412016,   11410055,   20,         3,          1,          
+*TRANSFORM, NSET=rsymm, TYPE=C
+0,0,0,0,1,0
+*End Part
+**  
+*Part, name=steel
+*Include, input="./mesh_coarse_2025-01-31/steel.inp"
+*nset, nset=all_in_c
+rsymm
+anchortop
+ringtop
+*TRANSFORM, NSET=all_in_c, TYPE=C
+0,0,0,0,1,0
+*Solid Section, elset=RING, material=STEELRING
+*Solid Section, elset=ANCHOR, material=STEELANCHOR
+*End Part
+**
+** ASSEMBLY
+**
+*Assembly, name=Assembly
+**  
+*Instance, name=concrete-1, part=concrete
+*End Instance
+**  
+*Instance, name=steel-1, part=steel
+*End Instance
+**  
+*Surface, type=NODE, name=concrete-1_CONCRETETOP_CNS_, internal
+concrete-1.CONCRETETOP, 1.
+*Surface, type=NODE, name=concrete-1_CONCRETETOANCHOR_CNS_, internal
+concrete-1.toanchor, 1.
+*End Assembly
+** 
+** MATERIALS
+** 
+*Material, name=steelAnchor
+*Elastic
+200000., 0.3
+*DENSITY
+7.85e-5
+*Material, name=steelRing
+*Elastic
+200000., 0.3
+*DENSITY
+7.85e-5
+** 
+** INTERACTION PROPERTIES
+** 
+*Surface Interaction, name="steel concrete"
+1.,
+*Friction
+ 0.35,
+** 
+** BOUNDARY CONDITIONS
+** 
+*Boundary
+concrete-1.rsymm, ySYMM
+*Boundary
+steel-1.ANCHORTOP, 1, 1
+steel-1.ANCHORTOP, 2, 2
+steel-1.ANCHORTOP, 3, 3
+*Boundary
+steel-1.RINGTOP, 1, 1
+steel-1.RINGTOP, 2, 2
+steel-1.RINGTOP, 3, 3
+*Boundary
+steel-1.rSYMM, ySYMM
+** 
+** STEP: loading
+** 
+*Step, name=loading
+*DYNAMIC TEMPERATURE-DISPLACEMENT, EXPLICIT
+,1,,3e-6
+*CONTACT, OP=NEW
+*CONTACT INCLUSIONS
+concrete-1_CONCRETETOANCHOR_CNS_, steel-1.ANCHOR
+concrete-1_CONCRETETOP_CNS_, steel-1.RINGBOTTOM
+*CONTACT PROPERTY ASSIGNMENT
+concrete-1_CONCRETETOANCHOR_CNS_, steel-1.ANCHOR, "steel concrete"
+concrete-1_CONCRETETOP_CNS_, steel-1.RINGBOTTOM, "steel concrete"
+*CONTACT CONTROLS ASSIGNMENT, AUTOMATIC OVERCLOSURE RESOLUTION
+concrete-1_CONCRETETOP_CNS_, steel-1.RINGBOTTOM, ADJUST NODES
+concrete-1_CONCRETETOANCHOR_CNS_, steel-1.ANCHOR, ADJUST NODES
+**
+*Boundary, type=acceleration
+steel-1.ANCHORTOP, 3, 3, 10
+** 
+** OUTPUT REQUESTS
+** 
+*Output, history, variable=PRESELECT
+*Output, field, variable=PRESELECT, number interval=100
+*Node Output
+U, RF, NT, 
+*File Output, number interval=100
+*node file
+U, RF, NT
+*End Step
