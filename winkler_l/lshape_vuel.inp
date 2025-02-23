@@ -25,7 +25,7 @@
 **Bh        Ch          Dh          As          epsF        lDamage     m           maxDmg
 0.003,      2.0,        0.000001,   15,         0.0017,     4,          1.00,       0.999,
 **drvdvMthd dTThrshHold density     eta         THICKNESS   BULK VISC.  MASS SCALE  UNUSED
-0,          1e-12,      2.4e-5,     5e-5,       1.0,        0.06,       1.0,        0,          
+0,          1e-12,      2.4e-5,     1e-2,       1.0,        0.06,       1.0,        0,          
 **
 ** INTEGER PROPERTIES
 **
@@ -66,7 +66,7 @@ setLoad, 2, 2
 ** 
 *Step, name=stepLoad
 *DYNAMIC TEMPERATURE-DISPLACEMENT, EXPLICIT
-,1,,1e-5
+,1,,
 ** 
 ** BOUNDARY CONDITIONS
 ** 

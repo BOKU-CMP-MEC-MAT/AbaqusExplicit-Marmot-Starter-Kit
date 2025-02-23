@@ -54,7 +54,7 @@
 **Bh        Ch          Dh          As          epsF        lDamage     m           omegaMax
 0.003,      2.0,        1e-6,       5,          0.0072,     4,          1.00,       0.99
 **drvdvMthd dTThrshHold density     eta         THICKNESS   BULK VISC.  MASS SCALE  UNUSED
-0,          1e-12,      3e-5,       1e-3,       1.0,        0.06,       1.0,        0,          
+0,          1e-12,      3e-5,       1e-2,       1.0,        0.06,       1.0,        0,          
 **
 ** INTEGER PROPERTIES
 **
@@ -131,7 +131,7 @@ steel-1.rSYMM, ySYMM
 ** 
 *Step, name=loading
 *DYNAMIC TEMPERATURE-DISPLACEMENT, EXPLICIT
-,1,,1.0e-6
+,1,,3e-6
 *CONTACT, OP=NEW
 *CONTACT INCLUSIONS
 concrete-1_CONCRETETOANCHOR_CNS_, steel-1.ANCHOR
