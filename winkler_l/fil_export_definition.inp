@@ -1,4 +1,4 @@
-*defineElementType, element=USER, shape=hexa20
+*defineElementType, element=USER, shape=hexa8
 *defineElementType, element=C3D8, shape=hexa8
 *defineElementType, element=C3D8R, shape=hexa8
 
